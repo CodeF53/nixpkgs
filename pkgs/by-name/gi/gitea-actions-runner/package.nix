@@ -4,22 +4,23 @@
   buildGoModule,
   testers,
   gitea-actions-runner,
+  nixosTests,
   nix-update-script,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "gitea-actions-runner";
-  version = "2.2.0";
+  version = "6.2.0";
 
   src = fetchFromGitea {
     domain = "gitea.com";
     owner = "gitea";
     repo = "runner";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-aiba7Tdyyy8aDzJq62zOWNkEZE+twIxReW7clbIoVTI=";
+    hash = "sha256-O6Fv2el7PFmxbJFpnstNMW1OrsF3lHH1vbTH+iKFzQ4=";
   };
 
-  vendorHash = "sha256-Zpq/G/SZ959SRUIMGo2votFv4DzB46OmPmZwFoae3gU=";
+  vendorHash = "sha256-9UKHgTb11+UhJ2KzQWRIXaeEuJJGv5SY+fBcIcUMSkc=";
 
   # Tests require network access (artifactcache tests try to determine outbound IP)
   doCheck = false;
@@ -35,9 +36,12 @@ buildGoModule (finalAttrs: {
   '';
 
   passthru = {
-    tests.version = testers.testVersion {
-      package = gitea-actions-runner;
-      version = "v${finalAttrs.version}";
+    tests = {
+      version = testers.testVersion {
+        package = gitea-actions-runner;
+        version = "v${finalAttrs.version}";
+      };
+      nixos = nixosTests.gitea-actions-runner;
     };
     updateScript = nix-update-script { };
   };

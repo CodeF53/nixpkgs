@@ -6,16 +6,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sunsetr";
-  version = "0.12.4";
+  version = "0.12.8";
 
   src = fetchFromGitHub {
     owner = "psi4j";
     repo = "sunsetr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HPNb5XF6YtAgjqll9JC6O5Ru45QeahXz3TCoMae2W3c=";
+    hash = "sha256-8ITdVfsRjbrS6vjBcvxQQfmpWckq0atcXzzU1nJIaVM=";
   };
 
-  cargoHash = "sha256-OBT6m3a/e78HJy5PkhqGeyFNlaexBgHSP4fJYH1qN28=";
+  cargoHash = "sha256-Qj8waQ3rBPB92ffCSXZ4qgJhVoeSb1qofYs8OrnUHyI=";
 
   checkFlags = [
     "--skip=config::tests::test_geo_toml_exists_before_config_creation"

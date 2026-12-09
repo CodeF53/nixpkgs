@@ -4,22 +4,26 @@
   fetchFromGitHub,
   pkg-config,
   udev,
+  libgit2,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "framework-tool-tui";
-  version = "0.8.4";
+  version = "0.9.0";
 
   src = fetchFromGitHub {
     owner = "grouzen";
     repo = "framework-tool-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IZq2amZYQJxt9ojZfjgrj303vdh+NAKg6fmd2TZa4q8=";
+    hash = "sha256-L3rxEt38bKaXOWsWCSTEtgDahaWY3Y/ZO+r7uQ/Nrhg=";
   };
 
-  cargoHash = "sha256-jd6M7tq4BTAsETimFsSmX1KLz7G+wTloBFmq4V8svRg=";
+  cargoHash = "sha256-sTSZk4wlq8Fo5UBMB1+q3ObytrM/06qZK/6PPy5OO8A=";
 
   nativeBuildInputs = [ pkg-config ];
-  buildInputs = [ udev ];
+  buildInputs = [
+    libgit2
+    udev
+  ];
 
   meta = {
     description = "TUI for controlling and monitoring Framework Computers hardware";

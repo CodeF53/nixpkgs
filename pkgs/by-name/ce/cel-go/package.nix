@@ -3,41 +3,21 @@
   buildGoModule,
   fetchFromGitHub,
 }:
-let
-  cel-spec = buildGoModule (finalAttrs: {
-    pname = "cel-spec";
-    version = "0.25.2";
 
-    src = fetchFromGitHub {
-      owner = "cel-expr";
-      repo = "cel-spec";
-      tag = "v${finalAttrs.version}";
-      hash = "sha256-aNyBGUlpTqILCiQHo7BxaZShI6q9xgtRegywd+jQSlo=";
-    };
-
-    vendorHash = "sha256-7Ngemih4jRO6VHSH2QxU/p1Q/E/ukUZ5wuUbZzRj6kA=";
-
-    installPhase = ''
-      runHook preInstall
-      cp -r . $out
-      runHook postInstall
-    '';
-  });
-in
 buildGoModule (finalAttrs: {
   pname = "cel-go";
-  version = "0.30.0";
+  version = "0.33.4";
 
   src = fetchFromGitHub {
     owner = "cel-expr";
     repo = "cel-go";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-D07O4eLNvOLecIRDylUC5Rrc8EfworHwEPIzTZV82IU=";
+    hash = "sha256-dbUBqU3HXkPD/rTKheaaDc9vWqZsYJvuQwvAcraTBzg=";
   };
 
   modRoot = "repl";
 
-  vendorHash = "sha256-AR1XxMJZEtfFgq/H/N07d/qpnI7K1/IHZCHqvqIfeC8=";
+  vendorHash = "sha256-V0gXuZMjGZfk0ef7vZSjRxfgoNaXjWZzMktBk8+84+Q=";
 
   subPackages = [
     "main"
@@ -48,24 +28,9 @@ buildGoModule (finalAttrs: {
     "-w"
   ];
 
-  postPatch = ''
-    substituteInPlace repl/go.mod \
-      --replace-fail "../../cel-spec" "./cel-spec"
-  '';
-
-  preBuild = ''
-    mkdir cel-spec
-    cp -r ${cel-spec}/* cel-spec
-  '';
-
   postInstall = ''
     mv $out/bin/{main,cel-go}
   '';
-
-  passthru = {
-    inherit cel-spec;
-    updateScript = ./update.sh;
-  };
 
   meta = {
     changelog = "https://github.com/cel-expr/cel-go/releases/tag/${finalAttrs.src.tag}";

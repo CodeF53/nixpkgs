@@ -4,12 +4,14 @@
   writableTmpDirAsHomeHook,
   rustPlatform,
   pkg-config,
+  aws-lc,
   openssl,
+  zstd,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "function-runner";
-  version = "9.2.1";
+  version = "9.2.4";
 
   __structuredAttrs = true;
 
@@ -17,16 +19,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Shopify";
     repo = "function-runner";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IhlQEeKGWcE2lVhcLbOqUQU+DboxMDc/9eDlzlfcprg=";
+    hash = "sha256-5Xr1JPF4XhoE4SWgQj42UB+I+tagc1/xS1LFTbup7GU=";
   };
 
-  cargoHash = "sha256-mf1kIDsNIk5oXIuvki9zt3D7qJOUtPOvDC8jbLjCMtE=";
+  cargoHash = "sha256-XAPd6tMrd3bBC80rprABxPMol8GJ01OignJq8keBa3E=";
 
   nativeBuildInputs = [
     pkg-config
   ];
 
-  buildInputs = [ openssl ];
+  buildInputs = [
+    aws-lc
+    openssl
+    zstd
+  ];
 
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 

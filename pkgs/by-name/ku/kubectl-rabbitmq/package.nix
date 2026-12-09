@@ -7,18 +7,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "kubectl-rabbitmq";
-  version = "2.22.3";
+  version = "2.23.3";
 
   src = fetchFromGitHub {
     owner = "rabbitmq";
     repo = "cluster-operator";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8GuV0IpLn2GAd40TjfSZN6VVIsFTKNEUEM+E5o6HE2w=";
+    hash = "sha256-E+kc9PPPKeZqGtv9SZN/cuOE/a0P69FlNgF7m/F0zDs=";
   };
 
   modRoot = "kubectl-rabbitmq";
 
-  vendorHash = "sha256-wYcz1eqfi/5/3ny4Pe7dzP6M5usn+GoLQPsZHC3cqSE=";
+  vendorHash = "sha256-6EJQ2niMxMdzYiHrRvsUSdvuJT9MyRhlsLEMpXPLcqI=";
 
   ldflags = [
     "-s"

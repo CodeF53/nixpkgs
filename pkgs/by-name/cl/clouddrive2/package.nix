@@ -11,15 +11,15 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "clouddrive2";
-  version = "1.0.13";
+  version = "1.2.1";
 
   src = fetchurl {
     url = "https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v${finalAttrs.version}/clouddrive-2-${os}-${arch}-${finalAttrs.version}.tgz";
     hash =
       {
-        x86_64-linux = "sha256-5WFJyFZnAm3k9D8Sf/rbCFKUTqYZyCpsNi9Rp+8UoxQ=";
-        aarch64-linux = "sha256-DEkWHezR54hQESTWZqHEHZaSlnT5ItlXa05sCiIVlac=";
-        aarch64-darwin = "sha256-EwWm3CG9eLCM1/D4FaJYe3Ter9zebYLjkktB2nt/wSI=";
+        x86_64-linux = "sha256-SCjQMgpn9+Xzfca++bT2Z2z5ZUC7yz8XQcjrZn46L08=";
+        aarch64-linux = "sha256-CgVEZB0EJlgS0sznX7W97LdtiiOuwM3eyxV5z19eBWA=";
+        aarch64-darwin = "sha256-m50JpiPPXh9lc198gd7BHotDCNoa9xO5jLT9hMt0lB4=";
       }
       .${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
   };

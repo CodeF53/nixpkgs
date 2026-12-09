@@ -13,16 +13,17 @@
   python3,
   util-linux,
   check,
+  testers,
   enableStatic ? stdenv.hostPlatform.isStatic,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "parted";
-  version = "3.7";
+  version = "3.8";
 
   src = fetchurl {
     url = "mirror://gnu/parted/parted-${finalAttrs.version}.tar.xz";
-    sha256 = "sha256-AI3ldWGk88JaBkjmbtEeezC+STiJtkM0ptcPLBlR73s=";
+    hash = "sha256-oreBH0ew3bH3sdCqRW98EnDacHCM4jHC/gVMcZnq+mM=";
   };
 
   outputs = [
@@ -60,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
     util-linux
   ];
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     description = "Create, destroy, resize, check, and copy partitions";
 
@@ -78,6 +81,10 @@ stdenv.mkDerivation (finalAttrs: {
 
     maintainers = with lib.maintainers; [
       kybe236
+    ];
+    pkgConfigModules = [
+      "libparted"
+      "libparted-fs-resize"
     ];
 
     # GNU Parted requires libuuid, which is part of util-linux-ng.

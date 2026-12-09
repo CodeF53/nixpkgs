@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rustywind";
-  version = "0.26.0";
+  version = "0.29.0";
 
   src = fetchFromGitHub {
     owner = "avencera";
     repo = "rustywind";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uxgp8cwOswrhDLtx5ZAxsdy96/+UjYhzNKwvt0DBmhk=";
+    hash = "sha256-R0B73wVfEK3zDg9NCmzivZnPifppbHL8nIC3A6W8Pg8=";
   };
 
-  cargoHash = "sha256-W5dPMSkihxWryLEpQhqt9IpiwyAYSsIgQLbwjnXVjEk=";
+  cargoHash = "sha256-EN78SQoDjGn2TkLH03hGP95mjzsVsFhikKcG90zinJ4=";
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];

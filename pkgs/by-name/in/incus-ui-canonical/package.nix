@@ -20,19 +20,19 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "incus-ui-canonical";
-  version = "0.21.5";
+  version = "0.23.1.2";
 
   src = fetchFromGitHub {
     owner = "zabbly";
     repo = "incus-ui-canonical";
     # only use tags prefixed by incus- they are the tested fork versions
     tag = "incus-${finalAttrs.version}";
-    hash = "sha256-HUx5QAXFtW+l3LYNWgiGWyOQzbHRbFQ1OpI0cSVLkd8=";
+    hash = "sha256-fcKgsunYytjVEpwrS1twzLDfvuzpVKqc7CU3qS9ZKAc=";
   };
 
   offlineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/yarn.lock";
-    hash = "sha256-61z48VlhImykD/GJ5581Z95dIn7pv2ODZJfFKydGSPs=";
+    hash = "sha256-57QwpgyiIT/Qx8rhEPbkE7CVnruJEi6tidcWGK6+s8w=";
   };
 
   nativeBuildInputs = [

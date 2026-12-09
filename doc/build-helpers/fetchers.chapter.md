@@ -121,9 +121,12 @@ Unless you understand how the fetcher you're using calculates the hash from the 
    - `bzr`
    - `svn`
    - `darcs`
+   - `fossil`
    - `pijul`
 
    The hash is printed to stdout.
+
+   For a container image, run `nix-prefetch-docker <image-name> [<tag-or-digest>]` instead of passing a source URL.
 
 3. Prefetch by package source (with `nix-prefetch-url '<nixpkgs>' -A <package>.src`, where `<package>` is package attribute name).
    The hash is printed to stdout.
@@ -985,6 +988,20 @@ fetchRadiclePatch {
   repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5"; # radicle-explorer
   revision = "d97d872386c70607beda2fb3fc2e60449e0f4ce4"; # patch: d77e064
   hash = "sha256-ttnNqj0lhlSP6BGzEhhUOejKkkPruM9yMwA5p9Di4bk=";
+}
+```
+
+## `fetchFromTangled` {#fetchfromtangled}
+
+This is to be used with tangled repositories. `fetchFromTangled` works with
+very similar arguments to `fetchFromGithub`. However, instead of a `owner` and
+`repo`, a `did` argument is expected.
+
+```nix
+fetchFromTangled {
+  did = "did:plc:jj6ajj6duxnlthwtnob4qyuv"; # tranquil.farm/tranquil-pds
+  tag = "v6.6.0";
+  hash = "sha256-cfTsjmK/IMqT5kMKOGpwwWbBlvtrCDOerUJJ8AVI3kY=";
 }
 ```
 

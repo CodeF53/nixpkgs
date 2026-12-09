@@ -13,16 +13,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "runme";
-  version = "3.17.2";
+  version = "3.17.8";
 
   src = fetchFromGitHub {
     owner = "runmedev";
     repo = "runme";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-uvTxtrv0HRlPzf5oAL5wqgo3Rgkwo0L7ihf5TkQMa0g=";
+    hash = "sha256-QWyI30pQTe3VrnmhWiMj5bbOnN23YbEhb9FcV4Tq5A0=";
   };
 
-  vendorHash = "sha256-bTXLDu2oF2HcPSPeEMyLvSm2SHjfWUMfkltMUnSwxIc=";
+  vendorHash = "sha256-ZOXC3d6vVnpPR/9pdmfmGc1qJbW/Gpow1Gt47Yw0om4=";
 
   nativeBuildInputs = [
     installShellFiles

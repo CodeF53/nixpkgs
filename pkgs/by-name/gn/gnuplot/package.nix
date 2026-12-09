@@ -14,7 +14,7 @@
   withTeXLive ? false,
   texliveSmall,
   withLua ? false,
-  lua,
+  lua5_2_compat,
   withCaca ? false,
   libcaca,
   libx11,
@@ -32,15 +32,16 @@
 }:
 
 let
+  lua = lua5_2_compat;
   withX = !aquaterm && !stdenv.hostPlatform.isDarwin;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gnuplot";
-  version = "6.0.4";
+  version = "6.0.6";
 
   src = fetchurl {
     url = "mirror://sourceforge/gnuplot/gnuplot-${finalAttrs.version}.tar.gz";
-    hash = "sha256-RY2UdpYl5z1fYjJQD0nLrcsrGDOA1D0iZqD5cBrrnFs=";
+    hash = "sha256-nTnYSZyVM1UBRAkjdarEW6i/DBjJzuUIl/5BG22TAE4=";
   };
 
   nativeBuildInputs = [
@@ -125,7 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Portable command-line driven graphing utility for many platforms";
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     license = lib.licenses.gnuplot;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ xiaoxiangmoe ];
     mainProgram = "gnuplot";
   };
 })

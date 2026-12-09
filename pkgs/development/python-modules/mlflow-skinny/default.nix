@@ -8,6 +8,7 @@
   setuptools,
 
   # dependencies
+  anyio,
   cachetools,
   click,
   cloudpickle,
@@ -22,6 +23,7 @@
   protobuf,
   pydantic,
   python-dotenv,
+  python-multipart,
   pyyaml,
   requests,
   sqlparse,
@@ -34,13 +36,12 @@ buildPythonPackage (finalAttrs: {
   pname = "mlflow-skinny";
   inherit (mlflow) version;
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "mlflow";
     repo = "mlflow";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GVa/O2nT0vJS6NG00NMGpyX+3Z+bbOarNe0ZZqCQrH8=";
+    hash = "sha256-GSgyzG8V84Z103WjBqQV3hTxhkdkMpZLJ5yL2yDyvsc=";
   };
 
   postPatch = ''
@@ -55,6 +56,7 @@ buildPythonPackage (finalAttrs: {
   build-system = [ setuptools ];
 
   dependencies = [
+    anyio
     cachetools
     click
     cloudpickle
@@ -69,6 +71,7 @@ buildPythonPackage (finalAttrs: {
     protobuf
     pydantic
     python-dotenv
+    python-multipart
     pyyaml
     requests
     sqlparse

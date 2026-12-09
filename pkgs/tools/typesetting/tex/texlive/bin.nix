@@ -26,6 +26,9 @@
   perlPackages,
   python3Packages,
   pkg-config,
+  autoconf,
+  automake,
+  libtool,
   cmake,
   ninja,
   libpaper,
@@ -415,7 +418,12 @@ rec {
 
     hardeningDisable = [ "format" ];
 
-    inherit (core) nativeBuildInputs depsBuildBuild;
+    inherit (core) depsBuildBuild;
+    nativeBuildInputs = core.nativeBuildInputs ++ [
+      autoconf
+      automake
+      libtool
+    ];
     buildInputs = core.buildInputs ++ [
       core
       cairo
@@ -426,11 +434,21 @@ rec {
       potrace
     ];
 
-    /*
-      deleting the unused packages speeds up configure by a considerable margin
-      and ensures we do not rebuild existing libraries by mistake
-    */
+    # autoconf 2.72 has a bug where AC_PROG_CXX would reject c++20 compilers,
+    # and attempts to switch to c++98 or c++11 instead of using the compiler's
+    # default. when using gcc 16, which defaults to c++20, this causes
+    # texlive-bin-big to be built with c++11, leading to issues with some of
+    # the included icu4c headers. this bug was fixed in autoconf 2.73, so we
+    # regenerate the autoconf declarations with the newest version of autconf.
+    # once the configure scripts distributed with the source are regenerated
+    # with autoconf 2.73+, the `reautoconf` call should be removed.
+    #
+    # deleting the unused packages speeds up configure by a considerable margin
+    # and ensures we do not rebuild existing libraries by mistake
     preConfigure = ''
+      substituteInPlace ./reautoconf --replace-fail "/bin/pwd" "pwd"
+      ./reautoconf
+
       rm -r libs/{cairo,freetype2,gd,gmp,graphite2,harfbuzz,icu,libpaper,libpng} \
         libs/{mpfr,pixman,xpdf,zlib,zziplib} \
         texk/{afm2pl,bibtex-x,chktex,cjkutils,detex,dtl,dvi2tty,dvidvi,dviljk,dviout-util} \
@@ -521,7 +539,7 @@ rec {
 
   chktex = stdenv.mkDerivation {
     pname = "chktex";
-    inherit (texlive.pkgs.chktex) version;
+    inherit (tlpdb.chktex) version;
 
     inherit (common) src;
 
@@ -577,8 +595,10 @@ rec {
     version = "3.6";
 
     src =
-      assert lib.assertMsg (version == texlive.pkgs.dvisvgm.version)
-        "dvisvgm: TeX Live version (${texlive.pkgs.dvisvgm.version}) different from source (${version}), please update dvisvgm";
+      assert lib.assertMsg (version == (tlpdb.dvisvgm.version or (toString tlpdb.dvisvgm.revision)))
+        "dvisvgm: TeX Live version (${
+          tlpdb.dvisvgm.version or (toString tlpdb.dvisvgm.revision)
+        }) different from source (${version}), please update dvisvgm";
       fetchurl {
         url = "https://github.com/mgieseki/dvisvgm/releases/download/${version}/dvisvgm-${version}.tar.gz";
         hash = "sha256-JkRrs7EHOf8JJcnkFrdtLSIgdcnV3Pr+biFGCdBy7Ro=";
@@ -614,7 +634,7 @@ rec {
 
   dvipng = stdenv.mkDerivation {
     pname = "dvipng";
-    inherit (texlive.pkgs.dvipng) version;
+    version = tlpdb.dvipng.version or (toString tlpdb.dvipng.revision);
 
     inherit (common) src;
 
@@ -655,8 +675,10 @@ rec {
     args.asymptote.overrideAttrs (
       finalAttrs: prevAttrs: {
         version =
-          assert lib.assertMsg (version == texlive.pkgs.asymptote.version)
-            "asymptote: TeX Live version (${texlive.pkgs.asymptote.version}) different from source in bin.nix (${version}), please update it";
+          assert lib.assertMsg (version == (tlpdb.asymptote.version or (toString tlpdb.asymptote.revision)))
+            "asymptote: TeX Live version (${
+              tlpdb.asymptote.version or (toString tlpdb.asymptote.revision)
+            }) different from source in bin.nix (${version}), please update it";
           version;
 
         # keep local src and patches even if duplicated in the top level asymptote
@@ -680,7 +702,7 @@ rec {
   bibtexu = bibtex8;
   bibtex8 = stdenv.mkDerivation {
     pname = "bibtex-x";
-    inherit (texlive.pkgs.bibtexu) version;
+    version = tlpdb.bibtexu.version or (toString tlpdb.bibtexu.revision);
 
     inherit (common) src;
 
@@ -702,7 +724,7 @@ rec {
 
   xdvi = stdenv.mkDerivation {
     pname = "xdvi";
-    inherit (texlive.pkgs.xdvi) version;
+    version = tlpdb.xdvi.version or (toString tlpdb.xdvi.revision);
 
     inherit (common) src;
 
@@ -739,7 +761,7 @@ rec {
 
   xpdfopen = stdenv.mkDerivation {
     pname = "xpdfopen";
-    inherit (texlive.pkgs.xpdfopen) version;
+    version = tlpdb.xpdfopen.version or (toString tlpdb.xpdfopen.revision);
 
     inherit (common) src;
 
@@ -754,7 +776,8 @@ rec {
   # we build this as a TeX package, but under texlive.bin to avoid exposing it in texlivePackages
   tex4htJar = stdenv.mkDerivation {
     pname = "tex4ht-jar";
-    inherit (texlive.pkgs.tex4ht) meta version;
+    inherit (texlive.pkgs.tex4ht) meta;
+    version = tlpdb.tex4ht.version or (toString tlpdb.tex4ht.revision);
 
     outputs = [ "tex" ];
 
@@ -812,7 +835,7 @@ rec {
 
       xindy = stdenv.mkDerivation {
         pname = "xindy";
-        inherit (texlive.pkgs.xindy) version;
+        version = tlpdb.xindy.version or (toString tlpdb.xindy.revision);
 
         inherit (common) src;
 

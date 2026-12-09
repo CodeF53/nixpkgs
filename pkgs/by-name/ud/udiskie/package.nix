@@ -6,7 +6,7 @@
   gtk3,
   installShellFiles,
   keyutils,
-  libappindicator-gtk3,
+  libappindicator,
   libnotify,
   librsvg,
   python3Packages,
@@ -18,7 +18,7 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "udiskie";
-  version = "2.7.0";
+  version = "2.8.2";
 
   pyproject = true;
 
@@ -26,7 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     owner = "coldfix";
     repo = "udiskie";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6vlh1Ggfk4Ehwcmqr0a1YtBjTfCqQqdctkXqdS1BSis=";
+    hash = "sha256-g8w7SK/utZJF1zlcnqg06M304372SKD17aQxbmw59uE=";
   };
 
   patches = [
@@ -55,7 +55,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   buildInputs = [
     gtk3
-    libappindicator-gtk3
+    libappindicator
     libnotify
     librsvg # SVG icons
     udisks
@@ -96,7 +96,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     changelog = "https://github.com/coldfix/udiskie/blob/${finalAttrs.src.tag}/CHANGES.rst";
     description = "Removable disk automounter for udisks";
     longDescription = ''
-      udiskie is a udisks2 front-end that allows to manage removeable media such
+      udiskie is a udisks2 front-end that allows to manage removable media such
       as CDs or flash drives from userspace.
 
       Its features include:

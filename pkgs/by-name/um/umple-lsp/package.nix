@@ -1,21 +1,14 @@
 {
   lib,
-  pkgsCross,
   buildNpmPackage,
   fetchFromGitHub,
-  linkFarm,
   versionCheckHook,
   jre_headless,
   nodejs,
-  tree-sitter,
+  buildPackages,
   umple,
   withUmple ? true,
 }:
-let
-  # tree-sitter needs a wasi32 clang available at `bin/clang`
-  wasi32cc = lib.getExe pkgsCross.wasi32.stdenv.cc;
-  wasi-sdk = linkFarm "wasi-sdk" { "bin/clang" = wasi32cc; };
-in
 buildNpmPackage (finalAttrs: {
   pname = "umple-lsp";
   version = "1.0.2";
@@ -41,12 +34,8 @@ buildNpmPackage (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pkgsCross.wasi32.stdenv.cc.bintools
-    tree-sitter
+    (buildPackages.tree-sitter.override { wasmSupport = true; })
   ];
-
-  # Stop tree-sitter from trying to fetch its own wasi-sdk
-  env.TREE_SITTER_WASI_SDK_PATH = wasi-sdk;
 
   dontNpmBuild = true;
 

@@ -16,7 +16,10 @@
   python3,
   python3Packages,
   libadwaita,
+  libportal,
+  libportal-gtk4,
   gobject-introspection,
+  libglycin,
   libsecret,
   gst_all_1,
   xdg-user-dirs,
@@ -31,13 +34,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nocturne";
-  version = "1.4.2";
+  version = "1.6.0";
 
   src = fetchFromGitHub {
     owner = "Jeffser";
     repo = "Nocturne";
     tag = finalAttrs.version;
-    hash = "sha256-q2jN1X/2Iayzqf+2d1roQ9dbZKGqWy3sXC78lKXLzPM=";
+    hash = "sha256-EzEmEwmyudPBYU/5M+0xVdOiyiT99JU9dilMJzBmKpQ=";
   };
 
   __structuredAttrs = true;
@@ -63,6 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     gtk4
     libadwaita
+    libportal
+    libportal-gtk4
+    libglycin
     libsecret
     python3
     glib-networking

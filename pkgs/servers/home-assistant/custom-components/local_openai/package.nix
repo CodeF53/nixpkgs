@@ -9,13 +9,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "skye-harris";
   domain = "local_openai";
-  version = "1.8.1";
+  version = "1.17.0";
 
   src = fetchFromGitHub {
     inherit (finalAttrs) owner;
     repo = "hass_local_openai_llm";
     tag = finalAttrs.version;
-    hash = "sha256-42hfVQGFHWn+QBIdK9vVPM6nV+vaO8w8mo4FCsQur4I=";
+    hash = "sha256-TEQb+P0A8m3Q7Mw7sL5nIQ6VBaGfZ9T37NQiLwFKPsQ=";
   };
 
   dependencies = [

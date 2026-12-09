@@ -23,15 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "kafka-python";
-  version = "3.0.9";
+  version = "3.0.13";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "dpkp";
     repo = "kafka-python";
     tag = finalAttrs.version;
-    hash = "sha256-Dvi5zWArY3QkQYUhM4XU//2HiSZ1Ks4bJFJ6a9xIEPQ=";
+    hash = "sha256-7tfugFMOj1FI3GPYF07o6Bkli//c66iV4ygaAFsof+U=";
   };
 
   build-system = [ setuptools ];

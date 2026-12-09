@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "schemat";
-  version = "0.5.3";
+  version = "0.5.16";
 
   src = fetchFromGitHub {
     owner = "raviqqe";
     repo = "schemat";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vA5J76wU2FlKz1fxTgv8jVuV4RIOML+tI5Y/dXyc9f0=";
+    hash = "sha256-YGPDpjgZPdOkesf0IhxqqzjDRILn9FV+0wOtt/ZlxUM=";
   };
 
-  cargoHash = "sha256-LGZE3r9n+KtnCiCxc/3K981wq4fN6ZR/KD8b638DmeM=";
+  cargoHash = "sha256-iw8IIftMMisnkE8ayyWEJiClOzZ9ZxnJYcYU+zxX+bM=";
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];

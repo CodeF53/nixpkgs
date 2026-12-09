@@ -7,19 +7,20 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "automatic-timezoned";
-  version = "2.0.149";
+  version = "2.0.177";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "maxbrunet";
     repo = "automatic-timezoned";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-FQ4SJcHkdNJcZOncY0BHg+CwnUcyszzfYPCUhWZHhi0=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-Pyega3GDcI83zZvpMldGhBJAYLSSa/VS+inKF2khQLw=";
   };
 
-  cargoHash = "sha256-4+gNtQrlaDrSCUFEIByFUQnITSkF9Mo9bq6Ug9d7t1w=";
+  cargoHash = "sha256-/XsjJfXAZOpLDcJgbkCi7Gw9p+d04/FyzdiMBPQ7b+Q=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
-
   doInstallCheck = true;
 
   meta = {

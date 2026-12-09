@@ -2,8 +2,6 @@
   lib,
   fetchFromGitHub,
   flutter341,
-  sqlite,
-  libsecret,
   _experimental-update-script-combinators,
   nix-update-script,
   runCommand,
@@ -12,13 +10,13 @@
 }:
 
 let
-  version = "1.26.1+174";
+  version = "1.26.7+180";
 
   src = fetchFromGitHub {
     owner = "FriesI23";
     repo = "mhabit";
     tag = "v${version}";
-    hash = "sha256-GF7O28vv6KT+O3yYKdtgRkXq9o6uz4l0xkq5typOy+g=";
+    hash = "sha256-QRPgtzMRdfuflw36okY8DiXqPC+EJLjz8HQ3iL2Yxh8=";
   };
 in
 flutter341.buildFlutterApplication {
@@ -28,11 +26,6 @@ flutter341.buildFlutterApplication {
   pubspecLock = lib.importJSON ./pubspec.lock.json;
 
   gitHashes = lib.importJSON ./git-hashes.json;
-
-  buildInputs = [
-    sqlite
-    libsecret
-  ];
 
   # https://github.com/juliansteenbakker/flutter_secure_storage/issues/965
   env.CXXFLAGS = toString [ "-Wno-deprecated-literal-operator" ];

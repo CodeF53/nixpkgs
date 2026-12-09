@@ -8,20 +8,21 @@
   hatchling,
   pytest-asyncio,
   pytestCheckHook,
+  syrupy,
   tzlocal,
   uv-dynamic-versioning,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "gardena-bluetooth";
-  version = "2.9.0";
+  version = "3.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "elupus";
     repo = "gardena-bluetooth";
     tag = finalAttrs.version;
-    hash = "sha256-N8c7P7/su4hqZXQlkdUt1u+50ZXBDtdok5n5RWE9w4E=";
+    hash = "sha256-akP0aoc10WDvzwOLIEUXexkB9rF9ymUdodByFJFnrUo=";
   };
 
   build-system = [
@@ -42,6 +43,7 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     pytestCheckHook
     pytest-asyncio
+    syrupy
   ];
 
   pythonImportsCheck = [ "gardena_bluetooth" ];

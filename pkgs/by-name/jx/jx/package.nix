@@ -1,21 +1,22 @@
 {
-  stdenv,
-  buildGoModule,
+  buildGo126Module,
   fetchFromGitHub,
   lib,
   nix-update-script,
-  go,
+  go_1_26,
 }:
 
-buildGoModule rec {
+# The vendored kube-openapi aliases json/v2, whose API changed in Go 1.27
+# https://github.com/kubernetes/kube-openapi/pull/616
+buildGo126Module rec {
   pname = "jx";
-  version = "3.17.61";
+  version = "3.17.80";
 
   src = fetchFromGitHub {
     owner = "jenkins-x";
     repo = "jx";
     rev = "v${version}";
-    sha256 = "sha256-4iDzS4ONDbCzXun2cB+t2c276VmKzIyB6OdeXEb3E6M=";
+    sha256 = "sha256-rRaJEqPk07obKfXvRAmluZYh+foj2FYMJxFbQPzOU2w=";
   };
 
   vendorHash = "sha256-Rupnzj1kw0den6O0RZ5Fg5pZWRsfLuor3ntAiQjfIn8=";
@@ -28,7 +29,7 @@ buildGoModule rec {
     "-s"
     "-X github.com/jenkins-x/jx/pkg/cmd/version.Version=${version}"
     "-X github.com/jenkins-x/jx/pkg/cmd/version.Revision=${src.rev}"
-    "-X github.com/jenkins-x/jx/pkg/cmd/version.GoVersion=${go.version}"
+    "-X github.com/jenkins-x/jx/pkg/cmd/version.GoVersion=${go_1_26.version}"
     "-X github.com/jenkins-x/jx/pkg/cmd/version.GitTreeState=clean"
     "-X github.com/jenkins-x/jx/pkg/cmd/version.BuildDate=''"
   ];
@@ -40,7 +41,6 @@ buildGoModule rec {
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    broken = stdenv.hostPlatform.isDarwin;
     description = "Command line tool for installing and using Jenkins X";
     mainProgram = "jx";
     homepage = "https://jenkins-x.io";

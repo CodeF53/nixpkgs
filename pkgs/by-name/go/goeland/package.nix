@@ -2,26 +2,29 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  nixosTests,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "goeland";
-  version = "0.26.0";
+  version = "0.30.1";
 
   src = fetchFromGitHub {
     owner = "slurdge";
     repo = "goeland";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-8vhcAzpgYDPHRuvBzeboGO09n+UCSCxNaJuooPnLBjo=";
+    sha256 = "sha256-AdG9oWWIG2rci9GIqOemvfKCnK63I8hVStS6W5c35Qk=";
   };
 
-  vendorHash = "sha256-GOoeyh0ddtYiigavgjMNy8z6suTFtS9oswO9PAdagGE=";
+  vendorHash = "sha256-zd5rh2RRbsrheLcgJUf51Krm1UxvK/dWuce5e5R6LBE=";
 
   ldflags = [
     "-s"
     "-w"
     "-X github.com/slurdge/goeland/version.GitCommit=${finalAttrs.version}"
   ];
+
+  passthru.tests.nixos = nixosTests.goeland;
 
   meta = {
     description = "Alternative to rss2email written in golang with many filters";

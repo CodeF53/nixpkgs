@@ -10,13 +10,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dua";
-  version = "2.38.1";
+  version = "3.1.1";
 
   src = fetchFromGitHub {
     owner = "Byron";
     repo = "dua-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+Wp7hYqZ+lenleqQO+1gUvWZGpzYJ6dZCtVlCpE7JNQ=";
+    hash = "sha256-g18Epj6X7t1sWsKhkvlZK0NPEFF3Ejwe2KCTdbEbEOE=";
     # Remove unicode file names which leads to different checksums on HFS+
     # vs. other filesystems because of unicode normalisation.
     postFetch = ''
@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     '';
   };
 
-  cargoHash = "sha256-RmaKja7wWlYK9T1o6u5jNxy+0iQ1a51QBFm9x6kyH3A=";
+  cargoHash = "sha256-bYFkHeATs4OaHNR5sCOKEdiV3fIKezQRcVtbc5qPC3U=";
 
   checkFlags = [
     # Skip interactive tests
@@ -60,6 +60,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       killercup
       defelo
+      mfrw
     ];
     mainProgram = "dua";
   };

@@ -2,7 +2,6 @@
   runTest,
   runTestOn,
   lib,
-  ...
 }:
 
 let
@@ -19,7 +18,7 @@ let
               title = "NixOS"
 
           conf_files = machine.succeed(
-              f"grep --files-with-matches 'version Generation {generation} NixOS' /boot/loader/entries/nixos-*.conf | xargs grep --line-regexp --fixed-strings --files-with-matches 'title {title}'"
+              f"grep --line-regexp --fixed-strings --files-with-matches 'version {generation}' /boot/loader/entries/nixos-*.conf | xargs grep --fixed-strings --files-with-matches 'title {title} (Generation {generation} NixOS'"
           ).split("\n")
 
           suffix = ""
@@ -41,6 +40,8 @@ let
       boot.loader.efi.canTouchEfiVariables = true;
       environment.systemPackages = [ pkgs.efibootmgr ];
       system.switch.enable = true;
+      nix.enable = true; # disabled by default. See all-tests.nix / tag(no-nix-by-default)
+
       # Needed for machine-id to be persisted between reboots.
       # Must be a valid (non-zero) ID, otherwise sd_id128_get_machine()
       # returns -ENOMEDIUM and dbus-broker refuses to start.
@@ -232,7 +233,7 @@ let
             ''}
             machine.succeed("${baseSystem}/bin/switch-to-configuration boot")
             machine.fail(
-              "grep --files-with-matches 'version Generation 1 NixOS' /boot/loader/entries/nixos-*.conf"
+              "grep --line-regexp --fixed-strings --files-with-matches 'version 1' /boot/loader/entries/nixos-*.conf"
             )
             check_generation(2)
           '';
@@ -265,6 +266,9 @@ in
 
           machine.succeed(f"grep 'sort-key nixos' {conf_file}")
 
+          bootctl_list = machine.succeed("bootctl list 2>&1")
+          assert "is not a valid version" not in bootctl_list, bootctl_list
+
           # Ensure we actually booted using systemd-boot
           # Magic number is the vendor UUID used by systemd-boot.
           machine.succeed(
@@ -288,7 +292,6 @@ in
         {
           imports = [ common ];
           environment.systemPackages = [ pkgs.sbctl ];
-          virtualisation.useSecureBoot = true;
         };
 
       testScript =
@@ -933,6 +936,8 @@ in
               "test -e /sys/firmware/efi/efivars/LoaderBootCountPath-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f"
           )
 
+          # systemd-bless-boot should have already removed the "+2" suffix from the boot entry
+          machine.wait_for_unit("systemd-bless-boot.service")
           check_generation(1)
           check_current_system(orig)
 

@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "multiple-entity-row";
-  version = "4.7.1";
+  version = "4.13.1";
 
   src = fetchFromGitHub {
     owner = "benct";
     repo = "lovelace-multiple-entity-row";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Tl/XXwIarWFyQUloMEBvIRRrqwPEQxIj0eyQqN1fGU8=";
+    hash = "sha256-b0zRBANqU3nhryXoB0At2BQWbAhk7CQNpOdY7p7sDtE=";
   };
 
   offlineCache = fetchYarnDeps {

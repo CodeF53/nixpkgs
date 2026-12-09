@@ -8,15 +8,15 @@
 }:
 buildNpmPackage (finalAttrs: {
   pname = "bentopdf";
-  version = "2.8.6";
+  version = "2.8.12";
 
   src = fetchFromGitHub {
     owner = "alam00000";
     repo = "bentopdf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rbThEonDXFGcudgdMtDrQHq84Wh4IvOZZBn4kXvrhoI=";
+    hash = "sha256-jHn0m7UByu1OUCJfAhD8oFPEviR/Cfl8ZX/uX1AwIs4=";
   };
-  npmDepsHash = "sha256-RT6ifx24mNfNS8oO93vyW+zbKQGCx21RqBQrAXK8dAY=";
+  npmDepsHash = "sha256-0CL7Na5aauNbBmqHbwzp4cQw7ZQ4/AoUn5+htylJ8pM=";
   npmDepsFetcherVersion = 2;
 
   npmBuildFlags = [

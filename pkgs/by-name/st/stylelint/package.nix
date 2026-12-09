@@ -6,16 +6,18 @@
 }:
 buildNpmPackage rec {
   pname = "stylelint";
-  version = "17.11.0";
+  version = "18.2.0";
 
   src = fetchFromGitHub {
     owner = "stylelint";
     repo = "stylelint";
     tag = version;
-    hash = "sha256-mJGZ7zZ9Fi1VEVHWKu9CmKJsCLdmiHe3mqoGM0OGTRw=";
+    hash = "sha256-iBMBWGjivq11kjYDSlk3mLFRXKCFyI093rU1j/52AqM=";
   };
 
-  npmDepsHash = "sha256-RgXZgNEfx76XLrB4E8r/+a0Pi+82PVb/TOeUa0gFhTY=";
+  npmDepsHash = "sha256-SOi9xA0hAElM0SEHEOlu14n16jITzWy9JCIgRA4fKwU=";
+
+  npmFlags = [ "--legacy-peer-deps" ];
 
   dontNpmBuild = true;
 
@@ -26,6 +28,6 @@ buildNpmPackage rec {
     mainProgram = "stylelint";
     homepage = "https://stylelint.io";
     license = lib.licenses.mit;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ kamadorueda ];
   };
 }

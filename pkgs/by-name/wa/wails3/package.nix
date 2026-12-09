@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   buildGoModule,
   fetchFromGitHub,
   pkg-config,
@@ -9,7 +10,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "wails3";
-  version = "3.0.0-alpha2.117";
+  version = "3.1.0";
 
   __structuredAttrs = true;
 
@@ -17,24 +18,32 @@ buildGoModule (finalAttrs: {
     owner = "wailsapp";
     repo = "wails";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lGMY+xlhclf+1YWJHiZI8/VVOz8e5bCOAw4XUDzecNI=";
+    hash = "sha256-Eqi2QEOdgjeJXYRtFJSYgqovDXn8PFoF5QExwhFg/+8=";
   };
 
-  proxyVendor = true;
-  vendorHash = "sha256-HXUC9f8B+NA74I6wPf+VdqVpcyE+QoRaVWbYLQqOi1o=";
+  sourceRoot = "source/v3";
 
-  subPackages = [ "v3/cmd/wails3" ];
+  vendorHash = "sha256-VmWjstXfAcbNf/3XpP6pUPbq5K3EApSCANFVzKsruVE=";
+
+  subPackages = [ "cmd/wails3" ];
+
+  preCheck = ''
+    export HOME=$(mktemp -d)
+  '';
 
   nativeBuildInputs = [ pkg-config ];
-  buildInputs = [ webkitgtk_6_0 ];
+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ webkitgtk_6_0 ];
 
   # Abuse propagation math a little bit, so when nativeBuildInputs = [ wails3 ],
   # we also get nativeBuildInputs = [ pkg-config wrapGAppsHook4 ], buildInputs = [ webkitgtk_6_0 ].
+  # On Darwin, wails uses WebKit from the Apple SDK, so the GTK parts are Linux-only.
   propagatedBuildInputs = [
     pkg-config
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     wrapGAppsHook4
   ];
-  depsTargetTargetPropagated = [ webkitgtk_6_0 ];
+  depsTargetTargetPropagated = lib.optionals stdenv.hostPlatform.isLinux [ webkitgtk_6_0 ];
 
   meta = {
     description = "Build desktop applications using Go & Web Technologies, v3 alpha";

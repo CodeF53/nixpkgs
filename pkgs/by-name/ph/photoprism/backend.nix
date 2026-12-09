@@ -1,6 +1,6 @@
 {
   lib,
-  buildGoModule,
+  buildGo127Module,
   coreutils,
   python313,
   src,
@@ -8,6 +8,7 @@
   pkg-config,
   vips,
   symlinkJoin,
+  nix-update-script,
 }:
 
 let
@@ -24,9 +25,11 @@ let
     '';
   };
 in
-buildGoModule {
+buildGo127Module {
   inherit src version;
   pname = "photoprism-backend";
+
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     pkg-config
@@ -48,19 +51,22 @@ buildGoModule {
     substituteInPlace internal/commands/passwd.go --replace-fail '/bin/stty' "${coreutils}/bin/stty"
   '';
 
-  vendorHash = "sha256-mF07Lz61IIvUi4SLIMkMlKMH9zm6Zrp/KAdutl+mUzI=";
+  vendorHash = "sha256-w7QJKGyxVQZZ3xlz9yqS495oYIokR9qiUCgZu/VxXl0=";
 
   subPackages = [ "cmd/photoprism" ];
 
-  # https://github.com/mattn/go-sqlite3/issues/822
-  CGO_CFLAGS = "-Wno-return-local-addr -I${libtensorflow}/include";
+  env = {
+    CGO_CFLAGS = "-I${libtensorflow}/include";
+    CGO_LDFLAGS = "-L${libtensorflow} -ltensorflow_framework";
+  };
 
-  CGO_LDFLAGS = "-L${libtensorflow} -ltensorflow_framework";
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     homepage = "https://photoprism.app";
     description = "Photoprism's backend";
     license = lib.licenses.agpl3Only;
+    platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
       ipetkov
     ];

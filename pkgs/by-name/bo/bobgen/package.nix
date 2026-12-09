@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "bobgen";
-  version = "0.49.0";
+  version = "0.51.0";
 
   src = fetchFromGitHub {
     owner = "stephenafamo";
     repo = "bob";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5uwYw5CraOBUG55MIWa9I6GGIdJz/K+OXHIjOrjFuTQ=";
+    hash = "sha256-0geFucE4YCqGObqNMZ1aLAas+JVuZtF0bhbDczqCkpQ=";
   };
 
-  vendorHash = "sha256-fQmhAuxl23jRGJ4ysKh9QiiA8dtZlM37dE9aBXrYwao=";
+  vendorHash = "sha256-RLMF61rEggBO+79hxdbo7YoAZWZ4orCx5124rAPY/kc=";
 
   subPackages = [
     "gen/bobgen-sql"

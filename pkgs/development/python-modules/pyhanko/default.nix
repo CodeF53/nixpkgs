@@ -1,9 +1,9 @@
 {
   lib,
-  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
   pyprojectVersionPatchHook,
+  stdenv,
 
   # build-system
   setuptools,
@@ -13,7 +13,6 @@
   cryptography,
   lxml,
   pyhanko-certvalidator,
-  pyyaml,
   requests,
   tzlocal,
 
@@ -39,14 +38,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyhanko";
-  version = "0.35.2";
+  version = "0.36.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MatthiasValvekens";
     repo = "pyHanko";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CY+YgUu8za5c0t2OKStKvCN9X8hVXT2sN42KSDiyMX8=";
+    hash = "sha256-Dv1Pz4ri574vh50ter9TbFSvQ+0Mbbifw8kjjv04qs8=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/pkgs/pyhanko";
@@ -68,7 +67,6 @@ buildPythonPackage (finalAttrs: {
     cryptography
     lxml
     pyhanko-certvalidator
-    pyyaml
     requests
     tzlocal
   ];
@@ -135,11 +133,22 @@ buildPythonPackage (finalAttrs: {
     "test_ts_fetch_requests"
   ];
 
+  # oscrypto reads the macOS system trust store through the Security framework,
+  # which fails in the sandbox; like the Linux sandbox, use no system roots
+  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    cat > conftest.py <<EOF
+    import oscrypto.trust_list
+    oscrypto.trust_list.extract_from_system = lambda *args, **kwargs: []
+    EOF
+  '';
+
   __darwinAllowLocalNetworking = true;
 
   pythonImportsCheck = [ "pyhanko" ];
 
   passthru = {
+    # bulk updater uses wrong tag
+    skipBulkUpdate = true;
     testData = buildPythonPackage {
       pname = "common-test-utils";
       inherit (finalAttrs) version src;

@@ -1,4 +1,5 @@
 {
+  aws-lc,
   buildPythonPackage,
   cacert,
   dirty-equals,
@@ -7,6 +8,7 @@
   granian,
   httpx,
   lib,
+  pkg-config,
   pydantic,
   pytest-asyncio,
   pytestCheckHook,
@@ -16,28 +18,36 @@
   syrupy,
   trustme,
   yarl,
+  zstd-c,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pyreqwest";
-  version = "0.12.2";
+  version = "0.16.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MarkusSintonen";
     repo = "pyreqwest";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MzcHdBMrOzkEDDtLS4dQaTv4Y8svK1aIfEmpTN3jzQQ=";
+    hash = "sha256-1r+4ndq5da/wdQmwaJ7Tsp38BipjBaNJAvr94ze6FjE=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-PxMKkKzSra3+d6BkaFzN/Ba2R1qOLJgCC60nrEHLdqY=";
+    hash = "sha256-kFgIQSBj6Z6d8KTZsH6mIa33xexn0YYx3ijTy3IqnNE=";
   };
 
   build-system = [
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
+  ];
+
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [
+    aws-lc
+    zstd-c
   ];
 
   pythonImportsCheck = [ "pyreqwest" ];

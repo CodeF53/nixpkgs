@@ -9,26 +9,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cqlsh-rs";
-  version = "0.5.12";
+  version = "0.5.18";
 
   src = fetchFromGitHub {
     owner = "scylladb";
     repo = "cqlsh-rs";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-0lxhO5mAcmF8lKzHUzUERjvvJVaPJ0VvZCu0ROPBRBY=";
+    hash = "sha256-ZLBMXFpjg+9PYnSKXoXmGEmKt3I23NdBddkGP7qZTOE=";
   };
 
-  # Upstream does not commit Cargo.lock.
-  # See https://github.com/scylladb/cqlsh-rs/issues/172
-  cargoLock = {
-    lockFile = ./Cargo.lock;
-  };
+  cargoHash = "sha256-A53V1jUpdhvX/+O9u1tseq3EnldClXLmScGuGgA+wK0=";
 
-  postPatch = ''
-    ln -sf ${./Cargo.lock} Cargo.lock
-  '';
-
-  strictDeps = true;
   __structuredAttrs = true;
 
   nativeBuildInputs = [ installShellFiles ];

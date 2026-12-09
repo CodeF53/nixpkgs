@@ -4,7 +4,7 @@
   melpaBuild,
   nix-update-script,
   stdenv,
-  zig_0_16,
+  zig_0_17,
   emacs,
   xcbuild,
 }:
@@ -58,21 +58,21 @@ in
 melpaBuild (finalAttrs: {
   pname = "ghostel";
 
-  version = "0.48.0";
+  version = "0.68.0";
 
   src = fetchFromGitHub {
     owner = "dakra";
     repo = "ghostel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-upIcL4wf2zAc3/3QeERF619nSDml2wEZCOl6/XOaT3E=";
+    hash = "sha256-HkvBuLGQIayE97UHECIAlcyXiCeR46DegN45wsnWieo=";
   };
 
   # these can be put into mkModule, but we put them here to ease user overrideAttrs
-  zig = zig_0_16;
+  zig = zig_0_17;
   zigDeps = finalAttrs.zig.fetchDeps {
     inherit (finalAttrs) src pname version;
     fetchAll = true;
-    hash = "sha256-NcNp0FnMy6FfZ63+pwiTRCmJ8FIovJEOhNvxVr1+uSQ=";
+    hash = "sha256-3pDE8/KCzHR08VqAHJR6rdMOGARCyH0tc5UTOeCvs14=";
   };
 
   files = ''
@@ -102,6 +102,7 @@ melpaBuild (finalAttrs: {
     homepage = "https://github.com/dakra/ghostel";
     description = "Terminal emulator powered by libghostty";
     maintainers = with lib.maintainers; [
+      deejayem
       rohan-datar
       vonfry
     ];

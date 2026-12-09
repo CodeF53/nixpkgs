@@ -100,7 +100,18 @@ in
       versionSuffix = mkOption {
         internal = true;
         type = types.str;
-        default = trivial.versionSuffix;
+        default =
+          let
+            suffix = trivial.versionSuffix;
+            rev = trivial.revisionWithDefault null;
+          in
+          if (suffix == "pre-git" || lib.hasPrefix ".git." suffix) && rev != null then
+            # 12 characters is sufficient for Linux kernel with 875k commits in
+            # 2019, it should be sufficient for us too.
+            # https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection#Short-SHA-1
+            ".git.${lib.substring 0 12 rev}"
+          else
+            suffix;
         description = "The NixOS version suffix (e.g. `1160.f2d4ee1`).";
       };
 
@@ -251,6 +262,30 @@ in
 
         Do **not** change this value unless you have manually inspected all the changes it would
         make to your configuration, and migrated your data accordingly.
+      '';
+    };
+
+    moduleStateRevisions = mkOption {
+      type =
+        let
+          baseType = types.attrsOf types.ints.unsigned;
+          isStateRevisionOption = x: lib.isOption x && x ? migrations;
+        in
+        types.addCheck baseType (
+          attrs:
+          builtins.all (
+            attrPath: isStateRevisionOption (lib.attrByPath (lib.splitString "." attrPath) null options)
+          ) (builtins.attrNames attrs)
+        )
+        // {
+          description = "${baseType.description}, in which every attribute name is the path to an option created with mkStateRevisionOption";
+        };
+      default = { };
+      internal = true;
+      description = ''
+        NixOS modules should set attributes on this option. Users should leave
+        it alone. Future tooling may use it to determine the consequences of
+        updating {option}`system.stateVersion`.
       '';
     };
 

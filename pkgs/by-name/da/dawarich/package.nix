@@ -1,13 +1,19 @@
 {
   lib,
   applyPatches,
+  buildRubyGem,
   bundlerEnv,
+  cargo,
+  defaultGemConfig,
   fetchFromGitHub,
   fetchNpmDeps,
+  bashNonInteractive,
   nixosTests,
   nodejs,
   npmHooks,
-  ruby_3_4,
+  ruby_4_0,
+  rustPlatform,
+  rustc,
   stdenv,
   tailwindcss_3,
   gemset ? import ./gemset.nix,
@@ -20,7 +26,7 @@
   },
 }:
 let
-  ruby = ruby_3_4;
+  ruby = ruby_4_0;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "dawarich";
@@ -35,17 +41,18 @@ stdenv.mkDerivation (finalAttrs: {
     patches = [
       # bundix and bundlerEnv fail with system-specific gems
       ./0001-build-ffi-gem.diff
-      # Ensure fix for CVE-2026-66066
-      # https://github.com/rails/rails/security/advisories/GHSA-xr9x-r78c-5hrm
-      # While Dawarich 1.10.3 already unintentionally patches this vulnerability,
-      # it is safer to bump rails to a fixed version.
-      ./0002-rails-CVE-2026-66066.diff
     ];
     postPatch = ''
       substituteInPlace ./Gemfile \
-        --replace-fail "ruby File.read('.ruby-version').strip" "ruby '>= 3.4.0'"
+        --replace-fail "ruby File.read('.ruby-version').strip" "ruby '>= 4.0.0'"
     '';
   };
+
+  patches = [
+    # Inspired by https://island94.org/2025/08/building-deterministic-reproducible-assets-with-sprockets
+    # TODO: remove SprocketsGzipExt when dawarich is using sprockets 4.3.0+
+    ./0002-reproducible-assets.diff
+  ];
 
   postPatch = ''
     # move import directory to a more convenient place, otherwise its behind systemd private tmp
@@ -58,6 +65,41 @@ stdenv.mkDerivation (finalAttrs: {
     inherit gemset ruby;
     inherit (finalAttrs) version;
     gemdir = finalAttrs.src;
+
+    gemConfig = defaultGemConfig // {
+      tzf2 = attrs: {
+        cargoDeps = rustPlatform.fetchCargoVendor {
+          inherit (buildRubyGem { inherit (attrs) gemName version source; })
+            name
+            src
+            unpackPhase
+            nativeBuildInputs
+            ;
+          hash = "sha256-O2VVj6VnqVSYUXgbb8fzXcgjhQMnKYKsWlj/rAN4kh0=";
+        };
+
+        dontBuild = false;
+
+        nativeBuildInputs = [
+          cargo
+          rustc
+          rustPlatform.cargoSetupHook
+          rustPlatform.bindgenHook
+        ];
+
+        disallowedReferences = [
+          rustc.unwrapped
+        ];
+
+        preInstall = ''
+          export CARGO_HOME="$NIX_BUILD_TOP/.cargo"
+        '';
+
+        postInstall = ''
+          find $out -type f -name .rustc_info.json -delete
+        '';
+      };
+    };
   };
 
   npmDeps = fetchNpmDeps {
@@ -81,8 +123,11 @@ stdenv.mkDerivation (finalAttrs: {
     finalAttrs.dawarichGems.wrappedRuby
   ];
   buildInputs = [
+    bashNonInteractive
     finalAttrs.dawarichGems
   ];
+
+  strictDeps = true;
 
   buildPhase = ''
     runHook preBuild
@@ -131,6 +176,8 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = ./update.sh;
   };
 
+  __structuredAttrs = true;
+
   meta = {
     changelog = "https://github.com/Freika/dawarich/blob/${finalAttrs.version}/CHANGELOG.md";
     description = "Self-hostable alternative to Google Location History (Google Maps Timeline)";
@@ -138,7 +185,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [
       diogotcorreia
-      tmarkus
+      AAAAAASomeThingsFailToEvaluate
     ];
     platforms = lib.platforms.linux;
   };

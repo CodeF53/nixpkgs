@@ -25,15 +25,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mplhep";
-  version = "1.3.2";
+  version = "1.4.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "scikit-hep";
     repo = "mplhep";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EqHAj23PylGS+VTSMK2B80TXXj8CYTyWfkDqmFTMhGo=";
+    hash = "sha256-BNd1/O/k9BM7cKxhB4BjtIu+vLh+GwqbuKhwggGwftg=";
   };
 
   build-system = [

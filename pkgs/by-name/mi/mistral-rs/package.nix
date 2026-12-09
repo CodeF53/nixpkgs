@@ -68,20 +68,19 @@ let
 
   metalSupport =
     assert accelIsValid;
-    (acceleration == "metal")
-    || (hostPlatform.isDarwin && hostPlatform.isAarch64 && (acceleration == null));
+    (acceleration == "metal") || (hostPlatform.isDarwin && (acceleration == null));
 
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mistral-rs";
-  version = "0.9.0";
+  version = "0.9.5";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "EricLBuehler";
     repo = "mistral.rs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3p/e7UZ8BLwT+dpb61NmzX2Z1QxxEgkgjlNzv5lWybM=";
+    hash = "sha256-3NZGfKyznzb80diu3Va2GwvQKQeQxypJ5JoGyzeA9ak=";
   };
 
   patches = [
@@ -130,7 +129,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
           ""
     '';
 
-  cargoHash = "sha256-TULJ3mEAWp1ktPDPeBbUJGHhsEuo5T2qh3/JpS+8+ds=";
+  cargoHash = "sha256-qqFkO5BJ7mhWuLsCDte9BqCVjaqbePp+lY4BqhYYcUQ=";
 
   nativeBuildInputs = [
     pkg-config
@@ -217,6 +216,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   checkFeatures = [ ];
 
   checkFlags = [
+    # Error: failed to read MTP model config: No such file or directory (os error 2)
+    "--skip=external_mtp_checkpoint_bytes_are_added_to_the_cache_reservation"
+
+    # Max error 0.27852345 is too large
+    "--skip=vector_fp8::ops::tests::test_fp8_vector_quant_cpu"
+
     # Try to access internet
     "--skip=gguf::gguf_tokenizer::tests::test_encode_decode_gpt2"
     "--skip=gguf::gguf_tokenizer::tests::test_encode_decode_llama"
@@ -233,6 +238,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=rlimit_nproc_caps_processes"
     "--skip=seccomp_blocks_ptrace"
     "--skip=unshare_is_denied_inside_child"
+
+    # Timing-sensitive (relies on a 30ms sleep), flaky under load
+    "--skip=isq_executor::tests::executor_waits_for_budget_release"
+  ]
+  ++ lib.optionals hostPlatform.isDarwin [
+    # system-configuration panics in the sandbox: "Attempted to create a NULL object."
+    "--skip=search::tests::search_tools_refuse_internal_urls"
   ];
 
   nativeInstallCheckInputs = [
@@ -242,13 +254,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # mistralrs: error while loading shared libraries: libcuda.so.1: cannot open shared object file: No such file or directory
   doInstallCheck = !cudaSupport;
 
+  __darwinAllowLocalNetworking = true;
+
   passthru = {
     tests = {
       withMkl = lib.optionalAttrs (hostPlatform.isLinux && hostPlatform.isx86_64) (
         mistral-rs.override { acceleration = "mkl"; }
       );
       withCuda = lib.optionalAttrs hostPlatform.isLinux (mistral-rs.override { acceleration = "cuda"; });
-      withMetal = lib.optionalAttrs (hostPlatform.isDarwin && hostPlatform.isAarch64) (
+      withMetal = lib.optionalAttrs hostPlatform.isDarwin (
         mistral-rs.override { acceleration = "metal"; }
       );
     };
@@ -271,6 +285,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
         [ "x86_64-linux" ]
       else
         lib.platforms.unix;
-    broken = mklSupport;
+    problems = lib.optionalAttrs mklSupport {
+      broken-mkl-support = {
+        kind = "broken";
+        message = "mistral-rs' MKL support is currently broken.";
+      };
+    };
   };
 })

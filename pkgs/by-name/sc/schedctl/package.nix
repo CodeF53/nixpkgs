@@ -10,17 +10,17 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "schedctl";
-  version = "1.2.1";
+  version = "1.3.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "schedkit";
     repo = "schedctl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5LxD4420WCdHWcz7Yb0JV+ar4gSf/xsbkeHLPdLV1eY=";
+    hash = "sha256-NkymKxIA2tIVrOc1H91F/1gT7h7i3iuJhD7z7Md5dX4=";
   };
 
-  vendorHash = "sha256-LMYJlvUmGejHk/AA/k2WwoI2Gtw3rNYgsklUcK+cB40=";
+  vendorHash = "sha256-Tq5V+SMO1EaZ06HMsI5YqjD16EBRCk7y+FfMIv8guGk=";
   proxyVendor = true;
 
   subPackages = [ "." ];

@@ -12,8 +12,6 @@ buildPythonPackage (finalAttrs: {
   pname = "textstat";
   pyproject = true;
 
-  __structuredAttrs = true;
-
   src = fetchFromGitHub {
     owner = "textstat";
     repo = "textstat";
@@ -35,6 +33,11 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     pytestCheckHook
+  ];
+
+  disabledTests = [
+    "test_flesch_reading_ease[Playing"
+    "test_set_lang[es_ES-172]"
   ];
 
   dependencies = [

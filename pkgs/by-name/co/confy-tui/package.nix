@@ -1,25 +1,28 @@
 {
   lib,
-  python3Packages,
+  rustPlatform,
   fetchFromGitHub,
+  openssl,
+  pkg-config,
 }:
 
-python3Packages.buildPythonApplication (finalAttrs: {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "confy-tui";
-  version = "3.0.0";
-  pyproject = true;
+  version = "4.0.0";
+
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "phluxjr";
     repo = "confy";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-yhzmkIPrOckDxoB10RBX5ul/rYzVKtU6l6O1Zm69e9c=";
+    hash = "sha256-7pyQphd+/wN7Y0+v0+lbCA9lwXTD97D/pzV+QVfKN6A=";
   };
 
-  build-system = [
-    python3Packages.hatchling
-  ];
+  cargoHash = "sha256-/jkwIpkv0OMeBQQqJWkR1vJN3p9WgrD6yI2g4t7J8O4=";
+
+  nativeBuildInputs = [ pkg-config ];
+  buildInputs = [ openssl ];
 
   postInstall = ''
     install -Dm644 confy.1 $out/share/man/man1/confy.1

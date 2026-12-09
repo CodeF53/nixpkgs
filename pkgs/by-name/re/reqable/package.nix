@@ -28,11 +28,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "reqable";
-  version = "3.2.10";
+  version = "3.3.17";
 
   src = fetchurl {
     url = "https://github.com/reqable/reqable-app/releases/download/${finalAttrs.version}/reqable-app-linux-x86_64.deb";
-    hash = "sha256-IojbkSAQK7eL2dR6ZqXXBCs/TWpEeB/SGYbuN70Ecnw=";
+    hash = "sha256-XXoR7/LEqL4t4CxldDqNiQAXRXL/rXiwptRJ504t4Iw=";
   };
 
   nativeBuildInputs = [

@@ -7,15 +7,14 @@
 
 python313Packages.buildPythonApplication (finalAttrs: {
   pname = "sideband";
-  version = "2.0.0";
+  version = "2.3.1";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "markqvist";
     repo = "Sideband";
     tag = finalAttrs.version;
-    hash = "sha256-RCSSyTtt2eN9hYT1xzPYjJloPjnkIS6bo21PHrlg5S8=";
+    hash = "sha256-7T588CbV1YuZl8V+UQPz0w5GpG4UMhaqGNCGYsplalU=";
   };
 
   # Unable to upstream all of this
@@ -29,7 +28,7 @@ python313Packages.buildPythonApplication (finalAttrs: {
     substituteInPlace sbapp/main.py \
       --replace-fail \
         "1.9.2" \
-        "2.0.0"
+        ${finalAttrs.version}
   '';
 
   build-system = with python313Packages; [
@@ -75,9 +74,7 @@ python313Packages.buildPythonApplication (finalAttrs: {
     description = "LXMF client allowing you to communicate with people or LXMF-compatible systems over Reticulum networks";
     homepage = "https://github.com/markqvist/Sideband";
     license = lib.licenses.cc-by-nc-sa-40;
-    maintainers = with lib.maintainers; [
-      drupol
-    ];
+    maintainers = [ ];
     mainProgram = "sideband";
   };
 })

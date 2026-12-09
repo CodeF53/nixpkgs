@@ -4,10 +4,12 @@
   fetchFromGitHub,
   versionCheckHook,
   nix-update-script,
+  pkg-config,
+  zstd,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "turso";
-  version = "0.7.1";
+  version = "0.8.4";
 
   __structuredAttrs = true;
 
@@ -15,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "tursodatabase";
     repo = "turso";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4a52wp6yz8mGqOmchnM96ge5AtTvACT9Va8wlakp57g=";
+    hash = "sha256-i1bck9IswWb/BsFET5n6sQdLhWM8U9EAXh7w/oO0Mq0=";
   };
 
-  cargoHash = "sha256-Bf326ohuynvktW7NiMvBX0dXEnNf6BdIB54Cxib1ey8=";
+  cargoHash = "sha256-adgtGzr58dP88xfC3341/075IB0/+HkvlP+CfymYo+4=";
 
   cargoBuildFlags = [
     "--bin"
@@ -26,6 +28,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   cargoTestFlags = finalAttrs.cargoBuildFlags;
+
+  nativeBuildInputs = [
+    pkg-config
+  ];
+
+  buildInputs = [
+    zstd
+  ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

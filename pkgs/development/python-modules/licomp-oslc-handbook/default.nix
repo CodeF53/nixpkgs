@@ -19,7 +19,6 @@ buildPythonPackage (finalAttrs: {
   pname = "licomp-oslc-handbook";
   version = "0.1.2";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "hesa";
@@ -52,7 +51,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   meta = {
-    description = "Licomp implementaiton of OSLC-handbook";
+    description = "Licomp implementation of OSLC-handbook";
     homepage = "https://github.com/hesa/licomp-oslc-handbook";
     changelog = "https://github.com/hesa/licomp-oslc-handbook/releases/tag/${finalAttrs.src.tag}";
     license = with lib.licenses; [

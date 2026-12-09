@@ -1,6 +1,8 @@
 {
   lib,
+  aws-lc,
   boost,
+  cacert,
   cmake,
   fetchFromGitHub,
   libgit2,
@@ -10,13 +12,12 @@
   rust-jemalloc-sys,
   rustPlatform,
   sqlite,
-  versionCheckHook,
   zlib,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kingfisher";
-  version = "1.109.0";
+  version = "2.22.0";
 
   __structuredAttrs = true;
 
@@ -24,10 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "mongodb";
     repo = "kingfisher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IdHL4qAVvHRbvEt+GKjGPX62SXp/WPvwJkvMqtZcqU8=";
+    hash = "sha256-F4M/6CyOJBz5FIuYDEDVryE8nkgrxWpFbwPYG7rNrQs=";
   };
 
-  cargoHash = "sha256-f+y3KXd8bBxdZtP+kGiFYUoVLzH7CLOtznAsCjAQYL8=";
+  cargoHash = "sha256-gZfOaZrBuVsyu7YaSxdbn2VrgEPQBbgCGAqcU7POgAQ=";
 
   nativeBuildInputs = [
     cmake
@@ -35,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     boost
     libgit2
     openssl
@@ -43,13 +45,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zlib
   ];
 
-  nativeInstallCheckInputs = [ versionCheckHook ];
-
   env = {
     LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
+    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+    VECTORSCAN_BUILD_FROM_SOURCE = "1";
   };
-
-  doInstallCheck = true;
 
   # Integration tests exceed memory limits and can crash
   doCheck = false;

@@ -6,21 +6,23 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "minijinja";
-  version = "2.21.0";
+  version = "3.1.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "mitsuhiko";
     repo = "minijinja";
     rev = finalAttrs.version;
-    hash = "sha256-1BPChGjf8ke9dEm6aVD+aKM2tDuWhG7VifV3RvukbdY=";
+    hash = "sha256-D/CiEoGJE1+wjLv53xMTNJSALpBW6siK27jVQoi3oEE=";
   };
 
-  cargoHash = "sha256-KpPPapS2iavhC/EP+qyeojo0nngfpjvyboSYzhGdI/0=";
+  cargoHash = "sha256-KYkGDyOQ7QLT9/nt9s4Y6S5kuTvpTA8Cu8qi57fi+dI=";
 
   # The tests relies on the presence of network connection
   doCheck = false;
 
-  cargoBuildFlags = "--bin minijinja-cli";
+  cargoBuildFlags = [ "--bin=minijinja-cli" ];
 
   meta = {
     description = "Command Line Utility to render MiniJinja/Jinja2 templates";

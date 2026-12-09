@@ -3,26 +3,35 @@
   fetchFromGitHub,
   rustPlatform,
   mold,
+  pkg-config,
+  aws-lc,
   nix-update-script,
   versionCheckHook,
   rustc,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bencher-cli";
-  version = "0.6.11";
+  version = "0.6.19";
   __structuredAttrs = true;
-  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "bencherdev";
     repo = "bencher";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-xn91uP7BOa8rQx/Cmk9hfCNBsQkCiMjEKmeX/dxxDTE=";
+    hash = "sha256-BpqTP4NBj9U2Sn50C7P3fVnZsAk16Vv0zp2jJrPQ/1I=";
   };
 
-  cargoHash = "sha256-K7aVNm7rqL3bc+/pU005irucS8/8bvZbPmYrjNMpvkA=";
+  cargoHash = "sha256-BnBT+XWRseltUhWW8kzwfzUPIM/VbPx1FQ7y7Rezz4o=";
 
-  nativeBuildInputs = [ mold ];
+  nativeBuildInputs = [
+    pkg-config
+    mold
+  ];
+
+  buildInputs = [
+    aws-lc
+  ];
+
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
@@ -37,6 +46,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # This is just a safeguard, the build shouldn't touch these files anyways
     echo "find . -path '*/plus/*' -type f ! -name Cargo.toml -exec truncate -s 0 {} +"
     find . -path '*/plus/*' -type f ! -name Cargo.toml -exec truncate -s 0 {} +
+
+    # The CLI's integration tests only exist with the "plus" feature, but their
+    # dev-dependency, bencher_api_tests, enables "plus" by default
+    substituteInPlace services/cli/Cargo.toml \
+      --replace-fail 'bencher_api_tests.workspace = true' ""
+    substituteInPlace services/cli/src/lib.rs \
+      --replace-fail $'#[cfg(test)]\nuse bencher_api_tests as _;' ""
   '';
 
   passthru.updateScript = nix-update-script { };
@@ -66,6 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       The Nix derivation does not compile the proprietary features.
     '';
     homepage = "https://bencher.dev";
+    changelog = "https://github.com/bencherdev/bencher/releases/tag/v${finalAttrs.version}";
     license =
       if finalAttrs.buildNoDefaultFeatures then
         lib.licenses.OR [

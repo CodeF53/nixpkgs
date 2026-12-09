@@ -12,15 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "stackit-resourcemanager";
-  version = "0.9.0";
+  version = "0.13.0";
   pyproject = true;
-
-  __structuredAttrs = true;
 
   src = fetchPypi {
     pname = "stackit_resourcemanager";
     inherit (finalAttrs) version;
-    hash = "sha256-vrDilDnoAGm0k9ejF9LFoDiBSvk4zYPXu95AbmNNQDY=";
+    hash = "sha256-eG0i31gR5ellv7VoeRvnvMcm4EgOR10/3MjWq5kSB7s=";
   };
 
   build-system = [ hatchling ];

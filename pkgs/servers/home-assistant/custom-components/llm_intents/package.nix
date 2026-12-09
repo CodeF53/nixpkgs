@@ -2,35 +2,37 @@
   lib,
   buildHomeAssistantComponent,
   fetchFromGitHub,
-  sympy,
+  wikipedia-api,
+  homeassistant,
   pytest-asyncio,
   pytest-cov-stub,
   pytest-freezer,
-  pytest-homeassistant-custom-component,
+  pytest-homeassistant,
   pytestCheckHook,
 }:
 
 buildHomeAssistantComponent (finalAttrs: {
   owner = "skye-harris";
   domain = "llm_intents";
-  version = "1.8.3";
+  version = "1.13.0";
 
   src = fetchFromGitHub {
     inherit (finalAttrs) owner;
     repo = "llm_intents";
     tag = finalAttrs.version;
-    hash = "sha256-WqPemaBKTiOiO3nT0PDQqhRMjvLAA3WNOGM1stbapBE=";
+    hash = "sha256-aY292BcnqySV/nzwLBq66Rkksfk/Ooh7LNtlvi7gARs=";
   };
 
   dependencies = [
-    sympy
+    wikipedia-api
   ];
 
   nativeCheckInputs = [
+    homeassistant
     pytest-asyncio
     pytest-cov-stub
     pytest-freezer
-    pytest-homeassistant-custom-component
+    pytest-homeassistant
     pytestCheckHook
   ];
 

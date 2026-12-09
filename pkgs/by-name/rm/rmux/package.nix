@@ -8,18 +8,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rmux";
-  version = "0.9.1";
+  version = "0.11.0";
 
   src = fetchFromGitHub {
     owner = "Helvesec";
     repo = "rmux";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dp0faMC2v8mArWE9EEeGggnm/vM3zXn7INXMcwaQZ5M=";
+    hash = "sha256-8jHArqllyr+NYZerPBdcHuwttN8wGzwc5PqrzeCRlxg=";
   };
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-YMA42V2Wk4GeCDQsWZkWbOL1a74AzB+radfCkUZCuZ8=";
+  cargoHash = "sha256-RlAsnXSBqAp2fCBePdB9TrnqWe0HYBNu08TSc1ws0vc=";
 
   nativeBuildInputs = [ installShellFiles ];
 

@@ -19,14 +19,14 @@
 
 python3Packages.buildPythonApplication {
   pname = "ranger";
-  version = "1.9.4-unstable-2026-07-28";
+  version = "1.9.4-unstable-2026-11-26";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ranger";
     repo = "ranger";
-    rev = "5eee985f4a427f3a1c540851b48b5f8cd4254605";
-    hash = "sha256-1tAa6VP2WbXdgGRyr8wGAqnBnmlklD7FnfFYC3XdQjw=";
+    rev = "4bd20bb023bcbaddb03a5bf6680817fc8a68d9e8";
+    hash = "sha256-tmwhDAdxDCvsFetu6a2Zk0oA/vhzASTnFuZRM8CEmdk=";
   };
 
   build-system = with python3Packages; [

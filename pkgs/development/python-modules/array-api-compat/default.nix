@@ -23,15 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "array-api-compat";
-  version = "1.15";
+  version = "1.16";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "data-apis";
     repo = "array-api-compat";
     tag = finalAttrs.version;
-    hash = "sha256-z6B+lOYciT71Uz3Py9M/8x7R+8IZ46nd8i8AYot5Rlo=";
+    hash = "sha256-NV67lojrDtI0KWGyUCFnH//kEtf7pUMWTxcOT9op8qg=";
   };
 
   build-system = [
@@ -51,6 +50,11 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optionals cudaSupport [ cupy ];
 
   pythonImportsCheck = [ "array_api_compat" ];
+
+  # Otherwise, cupy will try to write in $HOME (/homeless-shelter)
+  preCheck = ''
+    export CUPY_CACHE_DIR=$(mktemp -d)
+  '';
 
   disabledTests = [
     # CUDA (used via cupy) is not available in the testing sandbox

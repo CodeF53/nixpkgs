@@ -1,28 +1,31 @@
 {
   lib,
   stdenv,
-  buildGoModule,
+  buildGo127Module,
   fetchFromGitHub,
   iana-etc,
   libredirect,
+  versionCheckHook,
+  writableTmpDirAsHomeHook,
 }:
 
-buildGoModule (finalAttrs: {
+buildGo127Module (finalAttrs: {
   pname = "mark";
-  version = "16.8.9";
+  version = "16.24.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "kovetskiy";
     repo = "mark";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-tIixIAgMooDONu1ZcU0tTFM0DR+j2R4gcO9s1tA0x9I=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-RphGTDtXl5juBQpge7+64syFFXOTGb2SV+VoasOxYU4=";
   };
 
-  vendorHash = "sha256-DR3ma5pliR7C1gJ+b2gbWEIEEb+QaH7hSSc9mroA5Tc=";
+  vendorHash = "sha256-iSvyqZe/FMWZwJ8bdJMCnJWd5i2KM4pGFlIKsKoJyUA=";
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.version=${finalAttrs.version}"
   ];
 
@@ -45,6 +48,29 @@ buildGoModule (finalAttrs: {
         "TestAttachmentFilenameAttributeIsEscaped"
         "TestDiagramWithoutTitleHasNoCaption"
         "TestDiagramWithTitleKeepsCaption"
+        "TestContextReplacesADeadBrowser"
+        "TestContextReturnsTheSameLiveBrowser"
+        "TestProcessD2SVGAndPNGAreDifferentAttachments"
+        "TestMathPNGFormat"
+        "TestCompileMarkdownMath"
+        "TestCompileMarkdownMathPreservesEscapes"
+        "TestProcessPNG"
+        "TestProcessScaleChangesTheName"
+        "TestProcessFormats"
+        "TestProcessScaleZeroIsTheDefault"
+        "TestInvalidDiagramKeepsEngine"
+        "TestPNGBoundsMeasureWhatIsCaptured"
+        "TestOversizedPNGIsRefusedAndKeepsEngine"
+        "TestScaleZeroIsTheDefault"
+        "TestRenderTimeoutKeepsEngine"
+        "TestProcessMermaidSVG"
+        "TestProcessMermaidWithBundle"
+        "TestSVGChecksumsDifferByBundle"
+        "TestSVGStatesItsOwnSizeUncapped"
+        "TestSVGIsUncappedForEveryKindOfDiagram"
+        "TestSVGScaleMultipliesWhatThePageShowsAndNotTheFile"
+        "TestPNGIsUnaffectedByTheUncapping"
+        "TestProcessMermaidFlattensASlashInTheTitle"
       ];
     in
     [
@@ -54,6 +80,13 @@ buildGoModule (finalAttrs: {
   # confluence/api_test.go serves a mock Confluence API over httptest, which
   # binds a localhost listener.
   __darwinAllowLocalNetworking = true;
+
+  nativeInstallCheckInputs = [
+    versionCheckHook
+    writableTmpDirAsHomeHook
+  ];
+  versionCheckKeepEnvironment = [ "HOME" ];
+  doInstallCheck = true;
 
   meta = {
     description = "Tool for syncing your markdown documentation with Atlassian Confluence pages";
